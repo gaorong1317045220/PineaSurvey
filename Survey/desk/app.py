@@ -140,8 +140,7 @@ class Desk(QMainWindow):
   b.addLayout(r)
   r=row();self.makeArt=button('生成效果',self.renderReport,'colors','line',45);self.cad=button('打开 DXF',self.openCad,'go','line',45);self.read=button('查看交互报告',self.report,'go','go',45);r.addWidget(self.cad);r.addWidget(self.makeArt);r.addWidget(self.read,1);b.addLayout(r)
  def settings(self):
-  tools,body=self.page('连接与设置','工作台只读取已经保存的录像。录制和出光都由现场操作者控制。')
-  tools.addWidget(button('查看拍摄卡',self.guide,'notes'))
+  _,body=self.page('连接与设置','工作台只读取已经保存的录像。录制和出光都由现场操作者控制。')
   card1,b=card(23,13);body.addWidget(card1,56)
   b.addWidget(L('已配对的松果 CAM',18,ink,True))
   b.addWidget(hint('电脑和设备连到同一局域网。若地址变化，在下方更新，只连接你已经配对的机身。'))
@@ -154,10 +153,7 @@ class Desk(QMainWindow):
   self.product=Preview();b.addWidget(self.product,3);b.addWidget(L('采集到交付',17,ink,True))
   for t in ('01    房间之间连续拍，进出门时放慢。','02    多段录制请保留共同门框和墙角。','03    保存后回到采集库，选中需要的几段。','04    打开报告，核对门窗、墙体和漏拍位置。'):
    b.addWidget(hint(t))
-  b.addWidget(hint('当前支持这台松果 CAM 的同步采集包。普通手机视频可用于演示剪辑。'))
- def guide(self):
-  f=HERE/'field.pdf' if getattr(sys,'frozen',False) else HERE.parent/'../docs/field.pdf'
-  if not open_target(f):self.notice('请从现场与填报文件夹打开双人实拍卡。')
+  b.addWidget(hint('导入时请选择包含相机、IMU 和激光记录的松果 CAM 采集文件夹。'))
  def notice(self,t):
   self.status.setToolTip(t);self.status.setText(self.status.fontMetrics().elidedText(t,Qt.ElideRight,max(620,self.width()-280)))
  def update_ai(self):

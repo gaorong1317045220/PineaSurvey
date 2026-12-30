@@ -8,9 +8,8 @@ dist=src/'release'/('windows' if len(sys.argv)<2 else sys.argv[1])
 if dist.exists():raise FileExistsError('保留已打包版本，请指定新文件夹。')
 for key,relative in [('PYINSTALLER_CONFIG_DIR','cache'),('TMP','temp'),('TEMP','temp')]:
  folder=desk/relative;folder.mkdir(exist_ok=True);os.environ[key]=str(folder)
-shutil.copyfile(src/'../docs/field.pdf',desk/'field.pdf')
 cmd=[sys.executable,'-m','PyInstaller','--windowed','--onedir','--name','PineaSurvey','--icon','pinea.ico','--upx-exclude','*','--distpath',str(dist),'--workpath',str(desk/'build'),'--paths',str(src/'engine')]
-for fn in ['field.pdf','pinea.ico','pinea.png','main_t.png','../engine/book.html','../engine/rooms.js','../design/interior.py','../../p70_calibration.json']:
+for fn in ['pinea.ico','pinea.png','main_t.png','../engine/book.html','../engine/rooms.js','../design/interior.py','../../p70_calibration.json']:
  cmd+=['--add-data',fn+':.']
 for mod in ['socketserver','http.server','urllib.parse','PyQt5.QtSvg','win32timezone']:
  cmd+=['--hidden-import',mod]

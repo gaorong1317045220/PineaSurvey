@@ -46,7 +46,7 @@ logs/
 /Survey/desk/build/
 /Survey/desk/cache/
 /Survey/desk/temp/
-/Survey/desk/field.pdf
+/Survey/desk/*.pdf
 /Survey/desk/PineaSurvey.spec
 /Survey/engine/build-mpl/
 /Survey/engine/cache/
