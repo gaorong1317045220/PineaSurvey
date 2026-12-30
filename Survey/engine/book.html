@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'self'; base-uri 'none'; form-action 'none';">
+<title>松果智能量房仪 · 空间复核</title>
+<style>
+*{box-sizing:border-box} :root{--forest:#113a38;--ink:#162d33;--sub:#61737a;--hair:#dfe5e3;--t:#007661;--gold:#c07025;--paper:#f4f6f4}
+body{margin:0;font:15px/1.65 'Microsoft YaHei UI','Microsoft YaHei',system-ui;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+button,select,input{font:inherit;cursor:pointer} button{border:none;border-radius:9px;color:var(--ink);background:transparent;font-weight:550;padding:9px 16px;transition:background .16s,color .16s}button:hover{background:#e4eeea}button:focus-visible{outline:3px solid #00a78e}
+nav{border-bottom:1px solid var(--hair);background:white}.nav,.row,.brand,.line,.space,.legend,.tabs,.section,.navHead,footer{display:flex;align-items:center;gap:12px}
+.space,.nav,.section,.line,footer{justify-content:space-between}.nav,main,footer{max-width:1620px;margin:auto;padding:0 clamp(18px,3vw,54px)}
+.brand{font-weight:680;color:var(--forest);gap:10px;font-size:17px;line-height:1.17;white-space:nowrap}.brand small{display:block;font:700 10px/1.5 Arial;letter-spacing:2.55px;color:#16705b;margin-top:3px}
+.nav{min-height:80px;gap:16px}.tabs button{font-weight:530;white-space:nowrap;position:relative;color:#435256;padding:25px 14px;border-radius:0}.tabs button.on{color:#006c55;font-weight:700}.tabs button.on:after{position:absolute;content:'';height:3px;inset:auto 10px 0;background:var(--t)}
+.tabs button:hover{background:#f1f7f4}.primary{background:var(--forest);color:#fff}.primary:hover{background:#087763}.ghost{border:1px solid #d7e1dc;background:#fff}.meta{color:var(--sub);font-size:13px}.pill{display:inline-flex;align-items:center;gap:6px;color:#046c59;background:#e5f4ec;border-radius:6px;font-size:13px;line-height:1.5;padding:4px 9px;white-space:nowrap;font-weight:580}.pill.warn{background:#fff0de;color:#985100}.num{font-family:Bahnschrift,Arial;font-weight:580}.mono{font-family:Consolas,monospace}
+.section{padding:26px 0 22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.1vw,33px);letter-spacing:-1px;line-height:1.5}h2{font-size:19px;line-height:1.45}h3{font-size:16px;line-height:1.6}small{color:var(--sub)}p{margin-top:8px}p,div{overflow-wrap:anywhere}
+.eyebrow{font:600 12px/1.6 Arial;color:var(--t);letter-spacing:2px;margin-bottom:4px}.section .meta{margin-top:5px}.stats{display:flex;gap:clamp(15px,3vw,55px);justify-content:flex-end}.stats>div{min-width:56px}.stats b{display:block;font:600 25px/1.3 Bahnschrift,Arial}.stats span{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,28vw,422px);gap:20px}.paper{border:1px solid var(--hair);background:white;border-radius:17px;box-shadow:0 3px 10px #082a2705;min-width:0;overflow:hidden}
+.pad{padding:23px 24px}.navHead{min-height:65px;padding:14px 22px;border-bottom:1px solid var(--hair);justify-content:space-between}
+.scroll{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#bfd1cb transparent;max-height:clamp(460px,calc(100vh - 324px),800px)}
+.charts{display:flex;flex-direction:column}.screen{position:relative;height:clamp(440px,calc(100vh - 395px),740px);display:grid;place-items:center}.chart{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:none}.hand{cursor:grab}.hand:active{cursor:grabbing}
+.badge{position:absolute;left:20px;top:18px;font-size:13px;background:white;border:1px solid var(--hair);border-radius:8px;padding:6px 10px;pointer-events:none}
+.legend{font-size:13px;color:#415457;flex-wrap:wrap;gap:18px;border-top:1px solid var(--hair);padding:16px 22px;min-height:60px}
+.legend span:before{content:"";display:inline-block;width:14px;height:4px;background:var(--c);margin-right:7px;vertical-align:middle;border-radius:2px}
+.seg{background:#eef2f0;padding:4px;border-radius:10px;display:flex;align-items:center;gap:2px}.seg button{color:#536765;font-size:14px;line-height:1.6;padding:6px 12px}.seg .on{background:white;box-shadow:0 1px 4px #142c3417;color:#005d50}
+.tip{font-size:14px;color:#334e50;background:#eff5f2;border-radius:10px;padding:15px 16px;margin-top:16px}.tip.warm{color:#835219;background:#fff4e8}
+.line{padding:15px 0;border-bottom:1px solid #e8ece9}.line:last-child{border:0}.line strong{font-size:17px}
+.fRow{display:block;text-align:left;width:100%;border-top:1px solid var(--hair);border-radius:0;padding:15px 22px;font-weight:400}.fRow:first-child{border:none}.fRow.on{box-shadow:inset 4px 0 0 #009174;background:#e9f5f0}.fRow .row{gap:9px}.fRow p{font-size:14px;line-height:1.65}.fRow img{width:75px;height:53px;object-fit:cover;border-radius:6px;background:#172f39}.fRow strong{font-size:16px;display:block;margin-bottom:2px}.fRow .mono{color:#416968;font-size:13px}
+.frame{background:#0e262b;display:flex;align-items:center;justify-content:center;min-height:280px;position:relative;overflow:hidden}.frame img{display:block;object-fit:contain;width:100%;max-height:clamp(320px,calc(100vh - 480px),670px)}.frame .badge{background:#0c1f28db;color:white;border:0}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.notes div{padding:14px 16px;background:#f1f5f4;border-radius:9px}.notes p{font-size:14px}.noteHead{color:#15725e;font-weight:620}.more{color:var(--t);padding:6px 0}.subtle{font-size:13px;color:#657776}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 17px}.chips button{padding:7px 13px;background:#fff;border:1px solid var(--hair);font-size:14px}.chips button.on{background:#123f3c;color:white}
+.tswatch{height:66px;position:relative;border-radius:8px;box-shadow:inset 0 0 0 1px #1b3e4f18}.swatch{flex:1}.swatch span{font-size:12.5px;color:#5b7074;display:block;margin-top:6px}.swatch strong{font-size:13.5px}
+ol{padding-left:21px;margin:14px 0}li{margin:13px 0}li::marker{font:bold 14px Arial;color:#078970}
+.empty{padding:60px 28px;color:var(--sub);text-align:center}footer{padding-top:22px;padding-bottom:28px;color:#637774;font-size:13px}.weak{color:#667e7e;font-weight:400}.dark{background:#102732;color:white}.fullpreview{width:100%;max-height:75vh;object-fit:contain}
+@media(max-width:1090px){.nav{flex-wrap:wrap;padding-top:14px;gap:6px}.tabs{order:3;flex-basis:100%;justify-content:space-between;gap:0}.tabs button{padding:13px 10px}.section{padding:20px 0}.stats{gap:20px}.grid{gap:12px;grid-template-columns:minmax(0,1fr) 302px}.pad{padding:17px}.navHead{flex-wrap:wrap;min-height:52px}.section .row{flex-wrap:wrap}}
+@media(max-width:820px){.grid{grid-template-columns:100%}.stats{margin-top:12px;justify-content:flex-start;gap:26px;flex-wrap:wrap}.section{display:block}.screen{height:420px}.scroll{max-height:440px}.tabs button{font-size:14px;padding:12px 8px}.navHead{padding:14px 16px}.notes{grid-template-columns:1fr}.legend{gap:10px}.nav,main,footer{padding-left:13px;padding-right:13px}footer{display:block}.brand{font-size:16px}.frame{min-height:190px}.seg button{font-size:13px;padding:6px 8px}.fRow{padding:13px}.badge{top:8px;left:8px;font-size:12px}.seg{flex-wrap:wrap}}
+@media(max-width:410px){.tabs button{padding:10px 4px;font-size:13px}.nav button.primary{font-size:13px;padding:8px 10px}.stats{gap:12px}.stats b{font-size:20px}.screen{height:330px}}
+@media print{body{background:white}.tabs,.primary,.ghost,.more,.chips{display:none}main,.nav{padding:0}.screen{height:370px}.scroll{max-height:none;overflow:visible}.grid{display:block}.paper{page-break-inside:avoid;margin-bottom:14px}.scroll>.fRow:not(.on){display:none}.stats b{font-size:20px}footer{font-size:11px}.nav{min-height:50px}.section{padding:12px 0}header{margin:0}}
+
+.parts{display:flex;gap:7px;flex-wrap:wrap;padding:14px 19px;border-top:1px solid var(--hair)}.parts.smallparts{padding:12px 0;border:0}
+.part{font-size:13px;background:#f3f6f5;padding:7px 10px;display:inline-flex;align-items:center;gap:6px}.part.chosen{box-shadow:inset 0 0 0 1.5px #168b72;background:#e4f4ef}
+.part i{display:inline-block;width:8px;height:8px;border-radius:50%}.partFocus{margin:10px 0}.partFocus p{font-size:13px;margin:5px 0 12px}.imgOpen{position:relative;display:block;width:100%;padding:0;overflow:hidden;line-height:0}.imgOpen img{width:100%}.imgOpen span{position:absolute;bottom:6px;right:6px;border-radius:6px;padding:4px 8px;background:#0a302fe6;color:#fff;font-size:12px;line-height:1.5}
+#pinlayer{position:absolute;inset:0;pointer-events:none;overflow:hidden}.mapPin{position:absolute;transform:translate(-50%,-50%);padding:2px 7px;color:white;border:1.6px solid #ffffffdf;font-size:12px;border-radius:12px;box-shadow:0 1px 6px #14303635;line-height:1.45;white-space:nowrap;pointer-events:auto}.mapPin:hover,.mapPin.selected{box-shadow:0 0 0 3px #ffb76f;z-index:2}
+.navHead{flex-wrap:wrap}.navHead button{white-space:nowrap}.tiny{font-size:13px;padding:7px 10px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+@media(max-width:520px){.navHead{gap:6px}.seg button{padding:6px 7px;font-size:13px}.parts{gap:5px;padding:10px}.part{font-size:12px}.legend{gap:10px;padding:12px}.mapPin{font-size:11px}.controls{gap:4px}.tiny{padding:5px 7px}}
+.scheme p{margin:7px 0;color:#41615d}.smallDescription{font-size:13px;color:#006953;margin:5px 0 18px}.rendering img{width:100%;display:block}.hand{cursor:grab}
+@media(max-width:540px){.chips{display:flex;gap:4px;flex-wrap:wrap}.chips button{font-size:12px;padding:6px 9px}}
+</style></head>
+<body><nav><div class="nav"><div class="brand"><svg fill="none" stroke-linejoin="round" width="42" height="46" viewBox="0 0 44 48"><path d="M22 2 41 13v22L22 46 3 35V13zM22 46V24l19-11" stroke="#047461" stroke-width="3.2"/><circle cx="14" cy="21" r="4" fill="#dd702d"/></svg><div>松果智能量房仪<small>PINEA SURVEY</small></div></div><div class="tabs" id="tabs"></div><button class="primary" onclick="window.print()">打印本页</button></div></nav>
+<main id="app"></main><footer><span>松果智能量房仪　 /　 室内空间记录 · 草图及改造概念仅供复核</span><span id="stamp"></span></footer>
+<script>
+"use strict";
+const D=/*MODEL*/null, J=D.job,M=D.model,T=D.takes;
+const $=id=>document.getElementById(id), esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>Number(x||0).toLocaleString('en-US'),clock=t=>[Math.floor(t/60),Math.floor(t%60)].map(v=>String(v).padStart(2,'0')).join(':'),n2=i=>String(i+1).padStart(2,'0');
+const pill=(s,w=false)=>`<span class="pill ${w?'warn':''}">${esc(s)}</span>`;
+const views=['空间图纸','现场手记','面壁复核','设计提案'],keys=['space','notes','review','design'];
+let pg=Math.max(0,keys.indexOf(location.hash.slice(1))),record=0,sel=0,series=0,kind=0,style=0,view=J.metric?0:1,angle=-.41,pitch=.64,zoom=1,anch=null;
+/*ROOMS*/
+const bright='#08745e';
+const stats=items=>`<div class="stats">${items.map(([v,k])=>`<div><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div>`;
+function head(title,tag,meta,items){return `<div class="section"><div><div class="eyebrow">${tag}</div><h1>${esc(title)}</h1><div class="meta">${esc(meta)}</div></div>${stats(items)}</div>`}
+function nav(i,keep=false){if(!keep)sel=0;pg=i;location.hash=keys[i];mount()}
+function segmented(list,at,fn,cl='seg'){return `<div class="${cl}">${list.map((l,i)=>!l?'':`<button class="${i===at?'on':''}" onclick="${fn}(${i})">${esc(l)}</button>`).join('')}</div>`}
+function switchv(i){view=i;angle=-.41;zoom=1;mount()}
+function opencard(i){pg=2;kind=i;sel=0;nav(2)}
+function jump(idx){let i=D.audit.findIndex(a=>a.id===idx);if(i<0)return;kind=D.audit[i].kind==='激光光斑'?1:0;sel=D.audit.slice(0,i).filter(a=>a.kind===D.audit[i].kind).length;nav(2,true)}
+function listClick(i){let s=$('items')?.scrollTop||0;sel=i;mount();if($('items'))$('items').scrollTop=s}
+let noteScope=0;
+function filter(i){series=i;noteScope=0;sel=0;mount()}
+function noteFilter(i){noteScope=i;sel=0;mount()}
+const noteClass=r=>['检查遗漏','扫测请求','手动斜距','分区','留点','本地口令'].includes(r.kind)?1:
+ ['面壁巡检','巡检状态','补扫确认','离场清单'].includes(r.kind)?2:['语音手记','主动看图','语音状态'].includes(r.kind)?3:4;
+function pick(i){style=i;if(designView===2&&!D.styles[i].render)designView=0;focusOpening=0;modelYaw=-.79;modelZoom=1;modelPitch=.83;mount()}
+function choose(i){kind=i;sel=0;mount()}
+function reset(){focusOpening=0;zoom=1;angle=-.41;pitch=.64;paint()}
+function zones(){return J.rooms.length?J.rooms.join(' · '):'现场记录'}
+function empty(t){return `<div class="paper empty">${esc(t)}</div>`}
+$('stamp').textContent=J.created+'　 /　可离线查看';
+function mount(){
+ $('tabs').innerHTML=views.map((v,i)=>`<button onclick="nav(${i})" class="${pg==i?'on':''}">${v}</button>`).join('');
+ $('app').innerHTML=[space,notes,review,design][pg]();
+ if($('plot'))attach();requestAnimationFrame(paint);
+}
+function space(){
+ let lead=head(zones(),'SPATIAL SURVEY',T.length+' 段录像　 /　'+fmt(J.frames)+' 帧　 /　'+J.mode+(J.mixed?'　·　部分片段仅由共同视角接入':''),[[fmt(J.registered),'定位视角'],[fmt(J.points),'空间点'],[fmt(J.beams),'光斑拟合帧'],[fmt(J.review),'有效判读']]);
+ if(!M)return lead+`<div class="paper pad"><h2>先核对现场记录</h2><p>${esc(J.why||'连续视角不足，本段没有生成空间图纸。')}</p><button onclick="nav(1)" class="primary" style="margin-top:20px">回看原始画面</button></div>`;
+ let side=`<div class="paper pad"><div class="space"><h2>${J.metric?'图上要核对的地方':'相对观测范围'}</h2>${pill(J.metric?'草图':'未定尺',true)}</div>`;
+ if(J.metric){
+  if(J.checkdepth?.length)side+=`<details class="tip warm"><summary style="cursor:pointer">${J.checkdepth.some(x=>x.cal===false)?'新机头外参待核 · 查看定尺依据':'定尺草图 · 查看深度一致性'}</summary>${J.checkdepth.map((v,i)=>'<p>第 '+(i+1)+' 段　'+v.count+' 处检查，差值中位数 '+v.med+' cm，90 分位 '+v.p90+' cm。</p>').join('')}<p>这里比较的是激光与附近视觉点的深度，包含遮挡与前后景差异。房间尺寸精度需用独立尺量验证。</p></details>`;
+  side+=partButtons(true)+showPart();
+  side+=`<div class="tip">${J.mixed?'部分录像通过共同视角接入。':''}${view===0&&cleanPlan?'橙色短划标出推定补墙。门窗图例含框线候选与推定位置，开启方向仅作示意。':'原始支持墙段只显示通过相应校验的观测。'} 点击门窗编号回看依据，净宽需现场核对。</div>`;
+ }else side+=`<div class="tip warm">${esc(J.why)} 轮廓只表示观测关系，不能用于读取墙长或面积。</div>`;
+ let seen=new Set(),rows=D.alerts.filter(x=>!seen.has(x[1])&&seen.add(x[1])).slice(0,3);
+ if(!rows.length)rows=D.sites.map(r=>[r.subject,r.result.move]).slice(0,3);
+ side+=`<h3 style="margin:20px 0 5px">补拍建议</h3>${rows.map(([id,t])=>`<div class="line"><small>${esc(id)}　${esc(t)}</small></div>`).join('')||'<div class="subtle">请核对入口、墙角与遮挡位置。</div>'}<button class="more" onclick="nav(1)">按原始画面复核 →</button></div>`;
+ let labels=[['#1a4243','共同支持'],['#5d9096','单路支持'],['#dc8d3c','待核 / 缺口'],['#018a77','门框'],['#4481cc','窗框']];
+ if(!view&&cleanPlan)labels=[['#1c4145','墙体轮廓'],['#eea64e','推定补墙'],['#007464','门'],['#236999','窗'],['#ba6922','遮挡待核']];
+ if(view)labels=[['#8aa6ad','视觉观测'],['#f59a3e','测距落点'],['#16b995','行进路线']].filter((r,i)=>M.metric||i!=1);
+ return lead+`<div class="grid"><div class="paper charts"><div class="navHead">${segmented([M.metric?'平面图':'','俯视轨迹','三维点云'],view,'switchv')}${!view?`<button class="ghost tiny" onclick="swapPlan()">${cleanPlan?'看原始墙段':'看完整户型'}</button>`:'<button class="ghost tiny" onclick="reset()">复位视图</button>'}</div><div class="screen"><canvas id="plot" class="chart ${view===2?'hand':''}"></canvas><div id="pinlayer"></div>${view===2?'<div class="badge">拖动旋转 · 滚轮缩放</div>':''}</div><div class="legend">${labels.map(([c,k])=>`<span style="--c:${c}">${k}</span>`).join('')}</div></div>${side}</div>`
+}
+function notes(){
+ const all=T[series];
+ const choices=['全部','操作与标记','巡检与补扫','问面壁','沿途画面'].map((s,i)=>{
+  const n=i?all.events.filter(row=>noteClass(row)===i).length:all.events.length;
+  return n?s+'  '+n:'';
+ });
+ if(!choices[noteScope])noteScope=0;
+ const t={...all,events:all.events.filter(row=>!noteScope||noteClass(row)===noteScope)},r=t.events[sel]||t.events[0];
+ let top=head('现场手记','FIELD NOTES','按曝光时间回到原画面，语音记录为面壁回复文字。',[[clock(t.duration),'片段时长'],[(t.fps||0).toFixed(2),'帧 / 秒'],[fmt(t.laser),'激光采样'],[fmt(t.imu),'惯性采样']]);
+ if(J.guidance)top+=`<div class="paper pad" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px"><div><b>哪些提示来自面壁？</b><p class="meta">${fmt(J.guidance.total)} 条提示　/　面壁触发 ${fmt(J.guidance.direct)}　/　本机触发 ${fmt(J.guidance.local)}　/　问面壁 ${fmt(J.guidance.questions)} 次</p></div><a style="background:#125954;color:white;padding:10px 16px;border-radius:8px;text-decoration:none" href="./guide.html" target="_blank" rel="noopener">回看原帧与提示音 ↗</a></div>`;
+ top+=segmented(T.map((x,i)=>'片段 '+n2(i)+'　'+x.name.slice(-6).match(/../g).join(':')),series,'filter','chips');
+ if(!r)return top+empty('没有可回看的现场条目。');
+ if(choices.filter(Boolean).length>2)top+=segmented(choices,noteScope,'noteFilter','chips');
+ const roll=t.events.map((a,i)=>`<button class="fRow ${i===sel?'on':''}" onclick="listClick(${i})"><div class="row"><img src="${D.pics[a.img]}"><div><strong>${esc(a.kind)}</strong><span class="mono">${clock(a.t)}</span>　<small>${esc(a.label||'现场')}</small></div></div><p>${esc(a.text)}</p></button>`).join('');
+ const match=D.sites.find(s=>s.k===r.k&&s.f===r.f);
+ return top+`<div class="grid"><div class="paper"><div class="navHead"><h2>${esc(r.label||'现场')}　<span class="weak">/　${esc(r.kind)}</span></h2>${pill('相机帧 '+r.seq)}</div><div class="frame"><img src="${D.pics[r.img]}"><span class="badge mono">${clock(r.t)} / ${clock(t.duration)}</span></div><div class="pad"><h2>${esc(r.text)}</h2>${match?`<div class="tip">面壁回看　${esc(match.result.note)}。${esc(match.result.move)}</div>`:''}<p class="meta">${esc(t.metric?'已读到测距信息，尺寸以通过定尺检查的草图为准。':t.why)} ${esc(t.check)}</p></div></div>
+ <div class="paper"><div class="navHead"><h2>时间线</h2><small>${t.events.length} 项记录</small></div><div id="items" class="scroll">${roll}</div></div></div>`
+}
+function review(){
+ const lead=head('每个判断都有画面可查','REVIEW DESK','面壁描述物体与遮挡，本机核对投影和边界。证据不足的项目保留待核。',[[J.board,'端上巡检回复'],[J.voice,'语音回复'],[J.multi,'双视角判读'],[J.excluded,'光斑排除区间']]);
+ const banks=[D.audit.filter(r=>r.kind=='多视角'),D.audit.filter(r=>r.kind=='激光光斑'),D.sites.map((s,i)=>({img:D.pics[s.img],kind:'空间回看',subject:s.subject,tag:s.place,note:s.result.note,move:s.result.move,effect:'作为现场复测提示，不改变几何。',frames:'原片 '+(Number(s.k.slice(1))+1)+'　/　'+clock(s.t),valid:true,risk:s.risk}))];
+ if(!banks[kind].length){kind=banks.findIndex(s=>s.length);sel=0}
+ if(kind<0){kind=0;return lead+empty('暂无判读结果。可在现场手记中查看画面，或在电脑端启用面壁辅助。')}
+ let list=banks[kind],o=list[sel]||list[0];
+ let chips=segmented(banks.map((a,i)=>a.length?['双视角','激光落点','空间回看'][i]+'　'+a.length:''),kind,'choose','chips');
+ return lead+chips+`<div class="grid"><div class="paper"><div class="navHead"><h2>${esc(o.subject)}　<span class="weak">/　${esc(o.tag)}</span></h2>${pill(o.risk,!['边界可见','清楚'].includes(o.risk))}</div><div class="frame"><img src="${o.img}"></div><div class="pad"><div class="space"><h3>${o.valid?'面壁的判断':'保留原图'}</h3><span class="meta">${esc(o.frames)}</span></div><p>${esc(o.note)}</p><div class="notes"><div><span class="noteHead">本机怎么处理</span><p>${esc(o.effect)}</p></div><div><span class="noteHead">${kind===1?'怎么看图':'模型建议 · 以本机复核为准'}</span><p>${esc(o.move||'请从两个角度核对目标。')}</p></div></div></div></div>
+ <div class="paper"><div class="navHead"><h2>${esc(o.kind)}</h2><small>${list.filter(x=>x.valid).length} 项有效回复</small></div><div id="items" class="scroll">${list.map((a,i)=>`<button class="fRow ${i===sel?'on':''}" onclick="listClick(${i})"><div class="row"><img src="${a.img}"><div><strong>${n2(i)}　${esc(a.subject)}</strong><small>${esc(a.tag)} · ${esc(a.risk)}</small></div></div></button>`).join('')}</div></div></div>`
+}
+function design(){
+ const lead=head(''+(U?'同一户型，三种工作方式':'配色与收纳建议')+'','SPACE STUDIES','点门窗编号核对原图。补墙、开向、窗台、层高与陈设为概念示意。',[...(U?[[J.doors,'门位'],[J.windows,'窗位'],[J.suggested,'推定位置']]:[]),[D.styles.length,'风格提案']]);
+ if(!D.styles.length)return lead+empty('还没有风格提案。可在电脑端启用面壁辅助生成。');
+ const s=D.styles[style],scheme=s.scheme,rec=scheme?.advice||s,metric=M&&M.metric,imgs=s.imgs.map(src=>`<img alt="现场参考" src="${D.pics[src]}" style="width:47%;max-height:115px;border-radius:8px;object-fit:cover">`).join('');
+ return lead+segmented(D.styles.map(x=>x.scheme?x.scheme.title+' · '+x.theme:x.theme),style,'pick','chips')+`<div class="grid"><div class="paper"><div class="navHead">${scheme?segmented(['三维布置','家具平面',s.render?'室内效果':''],designView,'switchStudy'):'<h2>'+esc(s.title)+'</h2>'}${metric&&designView!==2?`<div class="controls">${designView===0?segmented(['全墙','剖低'],roof,'houseView'):designView===1?`<button class="ghost tiny" onclick="togglePaths()">${showRoutes?'隐藏动线':'查看动线'}</button>`:''}<button class="ghost tiny" onclick="togglePins()">${labels?'隐藏标记':'显示标记'}</button><button class="ghost tiny" onclick="resetModel()">复位</button></div>`:pill(metric?'室内效果 · 概念示意':'材质搭配 · 未定尺',true)}</div>
+ ${designView===2&&s.render?`<div class="rendering"><img src="${s.render}" alt="室内布置概念图"></div>`:`<div class="screen"><canvas id="plot" class="chart ${metric?'hand':''}"></canvas><div id="pinlayer"></div></div>`}${partButtons()}<div class="legend">${metric?(designView===0?'拖动旋转 · 滚轮缩放 · 双击复位。星号为遮挡位置，门窗净尺寸待核。':designView===1?'通行检查仅考虑布置图中的家具与门位，需复核实际通道。':'按同一平面绘制的改造设想，未核实的墙高、窗台和家具为示意。'):'未通过定尺检查，仅展示材质配色。'}</div></div>
+ <div class="paper pad">${showPart()}${scheme?`<div class="scheme"><h2>${esc(scheme.theme)}</h2><p>${esc(scheme.story)}</p><div class="smallDescription">${esc(scheme.summary)}</div></div>`:''}<div class="row">${s.colors.map((c,i)=>`<div class="swatch"><div style="background:${c}" class="tswatch"></div><span>${['墙面','地面','点缀'][i]}</span><strong class="mono">${esc(c)}</strong></div>`).join('')}</div><hr style="border:0;border-top:1px solid var(--hair);margin:22px 0 15px"><h2>${scheme?.advice?"面壁 · 布置建议":"改造建议"}</h2><ol>${rec.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol><div class="tip">${esc(rec.check)}</div><h3 style="margin:17px 0 10px">提案参考画面</h3><div class="row">${imgs}</div></div></div>`
+}
+function attach(){
+ let a=$('plot');let start=null;
+ a.onpointerdown=ev=>{if(pg===3?designView!==0:view!==2)return;start=[ev.clientX,ev.clientY,pg===3?modelYaw:angle,pg===3?modelPitch:pitch];a.setPointerCapture(ev.pointerId)};
+ a.onpointermove=ev=>{if(start){let yaw=start[2]+(ev.clientX-start[0])*.009,tilt=Math.max(.15,Math.min(1.51,start[3]-(ev.clientY-start[1])*.006));if(pg===3){modelYaw=yaw;modelPitch=tilt}else{angle=yaw;pitch=tilt} paint()}};
+ a.onpointercancel=a.onpointerup=()=>{start=null};a.ondblclick=pg===3?resetModel:reset;
+ a.onwheel=ev=>{if(pg===3?designView!==0:view!==2)return;ev.preventDefault();let zi=Math.max(.55,Math.min(5,(pg===3?modelZoom:zoom)*Math.exp(-ev.deltaY/700)));if(pg===3)modelZoom=zi;else zoom=zi;paint()};
+}
+function paint(){
+ let a=$('plot');if(!a)return;
+ let dpr=Math.min(devicePixelRatio||1,2.5),w=a.offsetWidth,h=a.offsetHeight;
+ if(w<5||h<5)return;a.width=w*dpr;a.height=h*dpr;
+ let c=a.getContext('2d');c.scale(dpr,dpr);c.lineCap='round';c.lineJoin='round';
+ const line=(p,q,color,r=1,dash=[])=>{c.beginPath();c.moveTo(...p);c.lineTo(...q);c.lineWidth=r;c.strokeStyle=color;c.setLineDash(dash);c.stroke();c.setLineDash([])};
+ const text=(txt,x,y,size=14,color='#29403b',weight=500,align='center')=>{c.font=weight+' '+size+'px "Microsoft YaHei",sans-serif';c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.fillText(txt,x,y)};
+ const bg=color=>{c.fillStyle=color;c.fillRect(0,0,w,h)};
+ const polygon=(arr,fill,stroke,wd=1)=>{c.beginPath();arr.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=wd;c.stroke()}};
+ if(pg===3&&(!M||!M.metric)){
+  bg('#f6f5f0');D.styles[style].colors.forEach((v,i)=>{let x=w*.19+i*w*.15,y=h*.1+i*h*.08;c.shadowColor='#17282330';c.shadowBlur=20;c.shadowOffsetY=12;c.fillStyle=v;c.fillRect(x,y,w*.32,h*.58);c.shadowColor='transparent'});return
+ }
+ if(!M)return;
+ let [x0,y0,x1,y1]=M.bounds;const dx=x1-x0,dy=y1-y0,cx=(x1+x0)/2,cy=(y1+y0)/2,cz=(M.bz[0]+M.bz[1])/2;
+ const fs=Math.max(10,Math.min(15,w/51));const fit=Math.min((w-(w<490?90:162))/Math.max(dx,.01),(h-100)/Math.max(dy,.01));
+ let P=(x,y)=>[w/2+(x-cx)*fit+6,h/2-(y-cy)*fit+3];
+ const [cs,sn,sp,cp]=[Math.cos(angle),Math.sin(angle),Math.sin(pitch),Math.cos(pitch)];
+ if(pg===3&&U&&designView===1){paintLayout(c,w,h,line,text,D.styles[style].colors);return}
+ if(pg===3&&U){displayHouse(c,w,h,dpr,D.styles[style].colors);return}
+ if(view===2){
+  const a=pg===3,sz=Math.max(dx,dy),v=Math.min((w-30)/Math.max(.1,dx*Math.abs(cs)+dy*Math.abs(sn)),(h-66)/Math.max(.1,(dy*Math.abs(cs)+dx*Math.abs(sn))*sp+(a?sz*.19:(M.bz[1]-M.bz[0]))*cp))*zoom;
+  const z0=a?sz*.075:cz;
+  P=(x,y,z=0)=>[w/2+((x-cx)*cs+(y-cy)*sn)*v,h/2+((x-cx)*sn-(y-cy)*cs)*sp*v-(z-z0)*cp*v];
+ }
+ if(view===0&&pg===0){
+  bg('#fcfdfb');let css=fs*.95;
+  let [xx,yy]=M.base;
+  for(let i=0;i<xx.length-1;i++)for(let j=0;j<yy.length-1;j++){
+   let p=P(xx[i],yy[j+1]),q=P(xx[i+1],yy[j]);
+   c.fillStyle=(i+j)%2?'#edf4ef':'#f5f2eb';c.fillRect(...p,q[0]-p[0],q[1]-p[1])
+  }
+  const dim=(p,q,txt,g,side)=>{
+   let v=side?[g,0]:[0,g],a=p.map((x,i)=>x+v[i]),b=q.map((x,i)=>x+v[i]);
+   line(a,b,'#8fa2a2',.85);for(let r of [a,b])line([r[0]-4,r[1]+4],[r[0]+4,r[1]-4],'#607578',1.15);
+   if(Math.hypot(a[0]-b[0],a[1]-b[1])<34)return;
+   c.save();c.translate((a[0]+b[0])/2,(a[1]+b[1])/2);if(side)c.rotate(-Math.PI/2);text(txt,0,-10,css,'#3f5d5f',550);c.restore()
+  };
+  for(let i=0;i+1<xx.length;i++)dim(P(xx[i],y1),P(xx[i+1],y1),Math.round(1000*(xx[i+1]-xx[i])),-22,false);
+  for(let j=0;j+1<yy.length;j++)dim(P(x0,yy[j]),P(x0,yy[j+1]),Math.round(1000*(yy[j+1]-yy[j])),-20,true);
+  if(cleanPlan&&U){cleanDrawing(c,P,line,text,fit,fs,w,h);return}
+  for(const [a,b,x,y,v]of M.lines){
+   let p=P(a,b),q=P(x,y);
+   if(['door','window','passage'].includes(v)){
+    let [u,w]=Math.abs(a-x)>.001?[0,3]:[3,0];
+    for(let sign of [-1,1])line([p[0]+u*sign,p[1]+w*sign],[q[0]+u*sign,q[1]+w*sign],v==='window'?'#427cbf':'#139272',1.6)
+   }else if(v==='gap'||v==='review')line(p,q,'#dc8732',2.3,[5,4])
+   else line(p,q,v==='joint'?'#183e40':'#578185',v==='joint'?Math.min(10,fit*.18):Math.min(5,fit*.11));
+  }
+  for(let [x,y,label]of M.zones){let p=P(x,y);text(label,p[0],p[1],fs*1.16,'#254a48',600)}
+  for(let [i,r]of M.openings.entries()){let p=P((r.a[0]+r.b[0])/2,(r.a[1]+r.b[1])/2);c.beginPath();c.arc(...p,10,0,Math.PI*2);c.fillStyle=r.kind==='door'?'#00836d':'#427cbf';c.fill();text(i+1,...p,12,'#fff',700)}
+  text('推定跨度 · 毫米',w-18,h-19,12,'#607072',500,'right');return;
+ }
+ const dark=view===2;bg(dark?'#0d252f':'#f9fcfb');
+ if(dark){for(let i=-2;i<=22;i++){
+  let x=x0+i*dx/20,y=y0+i*dy/20;line(P(x,y0-dy/10,M.bz[0]),P(x,y1+dy/10,M.bz[0]),'#7694a021',1);line(P(x0-dx/10,y,M.bz[0]),P(x1+dx/10,y,M.bz[0]),'#7694a021',1)
+ }}
+ function dots(L,color,r,skip=false){
+  c.fillStyle=color;for(let pt of L){
+   if(skip&&(pt[2]<M.bz[0]+(M.bz[1]-M.bz[0])*.09||pt[2]>M.bz[1]-(M.bz[1]-M.bz[0])*.09))continue;
+   let [x,y]=P(...pt);c.fillRect(x-r*.5,y-r*.5,r,r)
+  }
+ }
+ dots(M.points,dark?'#accbda79':'#315b656e',dark?1.75:1.6,!dark);
+ dots(M.rays,dark?'#ffb465bf':'#e0752299',dark?2.65:2.15);
+ M.tracks.forEach((t,i)=>{
+  let col=(dark?['#61ebc5','#79bdff','#c9a5ff']:['#00866c','#3c7ff3','#815cbd'])[i%3]
+  for(let j=1;j<t.xy.length;j++)if(!t.cuts.includes(j))line(P(...t.xy[j-1]),P(...t.xy[j]),col,dark?1.9:2.1);
+  for(let j of [0,t.xy.length-1]){c.beginPath();c.arc(...P(...t.xy[j]),4,0,7);c.fillStyle=col;c.fill();c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke()}
+ });
+}
+addEventListener('resize',paint);addEventListener('beforeprint',paint);addEventListener('afterprint',paint);
+addEventListener('hashchange',()=>{let n=keys.indexOf(location.hash.slice(1));if(n>=0&&n!==pg){sel=0;pg=n;mount()}});
+mount();
+</script></body></html>

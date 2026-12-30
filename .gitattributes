@@ -1,0 +1,7 @@
+# Keep byte checksums identical across Windows and ARM boards.
+* -text
+*.wav binary
+*.png binary
+*.ttf binary
+*.pdf binary
+*.ico binary

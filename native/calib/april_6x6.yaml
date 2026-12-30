@@ -1,0 +1,7 @@
+# Kalibr AprilGrid 6x6 target template
+# Measure your actual printed / on-screen black tag side length (meters) with a ruler!
+target_type: 'aprilgrid'
+tagCols: 6
+tagRows: 6
+tagSize: 0.032        # e.g. 32 mm per black tag (EDIT to match your printed/screen size!)
+tagSpacing: 0.3       # standard Kalibr AprilGrid spacing ratio (gap / tagSize = 0.3)

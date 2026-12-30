@@ -1,0 +1,7 @@
+# Kalibr Checkerboard target (9x6 inner corners = 10x7 black/white squares)
+# Measure the actual printed / on-screen side length of ONE square with a ruler (in meters)!
+target_type: 'checkerboard'
+targetCols: 9     # number of internal chessboard corners (columns)
+targetRows: 6     # number of internal chessboard corners (rows)
+rowSpacingMeters: 0.025   # EDIT to your measured square width in meters (e.g. 25 mm = 0.025)
+colSpacingMeters: 0.025   # EDIT to your measured square height in meters

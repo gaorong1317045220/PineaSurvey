@@ -1,0 +1,9 @@
+id: pinea_survey
+name: Pinea Survey
+name[zh]: 松果智能量房仪
+version: 1.0.0
+icon: /maixapp/apps/pinea_survey/icon.png
+author: Pinea Survey
+desc: Field capture and voice guidance
+desc[zh]: 手持量房、面壁语音问答、分区记录与补拍检查
+

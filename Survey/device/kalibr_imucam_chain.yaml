@@ -1,0 +1,22 @@
+%YAML:1.0
+
+# PineCam (MaixCAM2) calibrated camera intrinsics (RMS=0.303px) & Camera-IMU extrinsics
+# T_imu_cam transforms a 3D point from Camera frame C into IMU frame I:
+#   R_CtoI = R_CI^T (calibrated from a separate calibration run, corr=0.9135)
+#   p_CinI = camera lever arm prior in the IMU coordinate system.
+# Sensor-clock convention is t_imu = t_cam + offset.
+
+cam0:
+  T_imu_cam:
+    - [ 0.999607,  0.003905, -0.027755,  0.000555]
+    - [ 0.003377, -0.999813, -0.019025,  0.000381]
+    - [-0.027824,  0.018924, -0.999434, -0.019989]
+    - [ 0.000000,  0.000000,  0.000000,  1.000000]
+  cam_overlaps: []
+  camera_model: pinhole
+  distortion_coeffs: [-0.00561519, -0.00704304, -0.00197897, -0.00052392]
+  distortion_model: radtan
+  intrinsics: [518.693965, 512.625190, 323.914393, 248.940343]
+  resolution: [640, 480]
+  rostopic: /cam0/image_raw
+  timeshift_cam_imu: -0.015800

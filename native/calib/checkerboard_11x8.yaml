@@ -1,0 +1,7 @@
+# Kalibr Checkerboard target matching your physical rigid board (12x9 squares = 11x8 inner corners)
+# Tip: measure 10 squares across with a ruler and divide by 10 for best precision!
+target_type: 'checkerboard'
+targetCols: 11
+targetRows: 8
+rowSpacingMeters: 0.030   # 30 mm physical square size
+colSpacingMeters: 0.030   # 30 mm physical square size

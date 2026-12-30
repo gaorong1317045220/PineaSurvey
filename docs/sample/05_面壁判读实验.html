@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>松果智能量房仪 · 自选回执复算</title>
+<style>
+:root{--ink:#0d3336;--soft:#53706e;--hair:#c9d8d2;--green:#006c58;--amber:#ffb157;--mint:#68ecbf}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f1f4ee;font:16px/1.62 'Microsoft YaHei',sans-serif}
+nav{background:#0b2c30;color:white}nav>div,main{width:94%;max-width:1360px;margin:auto}.row,nav>div,.selectrow,.wall,.numbers{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav>div{padding:16px 0}nav b{font-size:20px}nav span{font-size:14px;color:#b9dcd2}nav em{color:var(--mint);margin-left:.5em}
+h1,h2,p,h3{margin:0}h1{font-size:clamp(28px,3.2vw,44px);line-height:1.3;letter-spacing:-1px}h2{font-size:23px}h3{font-size:17px;margin-bottom:6px}
+button{background:#e5eee8;color:#0a5148;font:600 15px/1.45 'Microsoft YaHei';border:1px solid transparent;border-radius:7px;padding:10px 16px;cursor:pointer;white-space:nowrap}
+button:focus-visible,summary:focus-visible{outline:3px solid #ff9216;outline-offset:2px}button:hover{background:#d1eadd}button.go{background:var(--green);color:white}
+button.go:hover{background:#104745}button:disabled{color:#6d7b79;background:#eff1ea;cursor:default}
+small,.sub{color:var(--soft);font-size:14px}em{color:var(--green);font-style:normal}.head{margin:29px 0 22px}.head p{margin-top:6px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.box{background:#fffefa;border:1px solid #d8e1da;border-radius:14px;padding:21px 23px;min-width:0}
+.numbers{gap:0;padding:15px 0;margin-bottom:17px}.numbers>div{text-align:center;flex:1;padding:0 7px}.numbers>div+div{border-left:1px solid var(--hair)}
+.numbers strong{font:600 33px/1.25 Bahnschrift,Arial;color:var(--green)}.numbers i{font:18px/1.2 Bahnschrift,Arial;color:#6d8984;margin-right:7px}.numbers label{display:block;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:17px;align-items:stretch}
+#list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:15px}
+#list button{font-weight:400;text-align:left;color:var(--ink);background:#f5f7f3;border-color:#dde4de;padding:9px 10px;min-width:0;position:relative}
+#list button span{display:block;font:600 18px Bahnschrift;line-height:1.35;margin-bottom:3px}#list button span i{float:right;font:14px/1.7 'Microsoft YaHei'}
+#list button small{display:block;font-size:13px}
+#list button[aria-pressed=true]{background:#d8f4e8;border-color:#99cdb9}
+#list button[aria-current=true]{box-shadow:inset 0 0 0 2px #00735e}
+#list button.bad,#list button.bad small{color:#84644c;background:#faf1e4}
+#list button:hover{border-color:var(--green)}.selectrow{margin-top:17px}.selectrow h2{font-size:20px}
+#detail,#calc{border-top:1px solid var(--hair);margin:16px 0 0;padding-top:15px;overflow-wrap:anywhere}#detail>p+p{margin-top:8px}
+.hint{padding:10px 14px;border-left:3px solid #df8d38;margin:14px 0 9px;background:#fff4e5;line-height:1.6}.hint b{color:#9e4c15}
+summary{cursor:pointer;color:var(--green);font-weight:600;font-size:14px;margin:12px 0 4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,'Microsoft YaHei';padding:12px;background:#eff5f1;border-radius:7px;margin:0}
+.chart{background:#0b3034;color:white;padding:22px 20px;border-radius:10px}
+.chart .sub{color:#b2d5ce}.chart b{color:var(--mint)}.chart h2{font-size:21px}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:14px 0 19px;font-size:13px}
+.legend i{display:inline-block;width:11px;height:11px;background:var(--k);margin-right:4px}
+.wall{gap:12px;line-height:1.4;margin:8px 0}.wall strong{width:41px;font:17px Bahnschrift}.strip{flex:1;display:flex;gap:2px;height:14px}
+.strip span{background:#f8f6ea;border-radius:1px}.strip .single{background:#7ca2a5}.strip .review{background:var(--amber)}.strip .passage{background:#ae90ea}.strip .gap{background:#335354}.strip .window,.strip .door{background:var(--mint)}
+#names{margin-top:15px;font-size:14px}.chart .selected{color:var(--mint);font-weight:bold}#tasks{margin-top:13px}.line{display:flex;gap:12px;padding:10px 0;border-top:1px solid #d7e4dd;font-size:14px}.line b{white-space:nowrap;color:var(--green);min-width:86px}.line.here{background:#fff4e0;color:#763713}
+.tag{font:600 16px Bahnschrift;color:var(--green)}#result{margin-top:19px}
+#more{max-height:245px;overflow:auto;padding-right:6px;scrollbar-color:#9fb2ac #f5f7f2}
+#methods{margin:18px 0 37px;line-height:1.7}#methods p+p{margin-top:6px}.small{font-size:13px}
+@media(max-width:1060px){.grid{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}.head .controls{margin-top:0}.numbers strong{font-size:28px}#more{max-height:none}}
+@media(max-width:620px){body{font-size:15px}.box{padding:15px}.head{margin:17px 0 12px}.box.numbers{display:grid;grid-template-columns:repeat(3,1fr);row-gap:13px;padding:13px 0}.numbers label{font-size:12px}.numbers>div:nth-child(4){border-left:0}.numbers strong{font-size:24px}.numbers i{font-size:15px}#list{grid-template-columns:repeat(3,1fr);gap:6px}#list button{font-size:14px;padding:8px 7px}#list button small{font-size:12px}.chart{padding:14px 12px}.strip{gap:1px}.wall{gap:6px}.wall strong{width:37px;font-size:15px}.selectrow{flex-wrap:wrap;gap:10px}nav b{font-size:16px}nav span{font-size:12px}.row{gap:9px}button{padding:10px;font-size:14px}.line{flex-direction:column;gap:5px}.legend{gap:9px}.chart h2{font-size:17px}h2{font-size:20px}}
+</style></head>
+<body><nav><div><b>松果智能量房仪　<em>Pinea Survey</em></b><span>回执实验　/　离线运行</span></div></nav>
+<main>
+<div class="row head"><div><h1>自己选几条判断，再算一次</h1><p class="sub">两段原型实录，固定同一份重建和搜边结果。勾选历史回执，重算草图标记、用途和补扫清单。</p></div>
+<div class="controls"><button id="none">清空回执</button><button id="all" class="go">加入全部 14 条</button></div></div>
+<div id="stats" class="box numbers" aria-live="polite"></div>
+<div class="grid">
+<div class="box"><div class="row"><h2>双视角复核</h2><span class="tag">MiniCPM-V 4.7</span></div>
+<p class="sub">先看 A07 木门与 A12 玻璃门，再用「只用这条」复算。✓ 已加入，× 未通过格式检查。</p>
+<div id="list"></div>
+<div class="selectrow"><h2 id="chosen"></h2><div class="controls"><button id="only">只用这条</button><button id="change" class="go">移除这条</button></div></div>
+<div id="detail"></div>
+</div>
+<div class="box"><div class="chart"><div class="row"><h2>边界分段</h2><span class="sub">各行独立等宽显示</span></div>
+<div class="legend"><span><i style="--k:#f8f6ea"></i>双源</span><span><i style="--k:#7ca2a5"></i>单源</span><span><i style="--k:#ffb157"></i>待核</span><span><i style="--k:#68ecbf"></i>框线</span><span><i style="--k:#ae90ea"></i>通行候选</span><span><i style="--k:#335354"></i>缺口</span></div>
+<div id="walls"></div><div id="names"></div></div>
+<div id="result"><h2>本次提示</h2><p class="sub">上方灰色数字为仅本地，绿色数字为现在。尺寸复测警告另计。</p></div>
+<div id="tasks"></div>
+</div></div>
+<div class="box sub" id="methods"><h3>怎样判断每一段</h3><p>每约 30 厘米一段。激光支持数 ≥ 3 且视觉支持数 ≥ 4 记为双源。其余分段若激光 ≥ 3 或视觉 ≥ 9，记为单源。两者均不足就保留缺口。存在遮挡、易误认材质或目标不一致时，同墙沿线相距小于 55 厘米、有支持的分段转为待核。通行候选和已找到的框线会覆盖相应部分。</p>
+<p>双视角落在同一区域才为用途投票。得票最高且至少两票、无并列时才命名。首选 A03 看货架遮挡，再选 A07 看木门，最后试 A12 玻璃门。也可比较两条回执合在一起时，哪些分段已经被标记。</p>
+<p>这里演示的是后处理，未重新调用模型、定位或从照片搜边。仅本地、单条 A03／A07／A12 和全部有效回执五种条件已与工作台计算结果逐段核对。其他选择属于离线组合试算。本例形成两处框线候选。图中另行推定的三处开口不计入框线，五处净宽均待核。</p></div>
+</main>
+<script>
+'use strict'
+const source={"model":"MiniCPM-V-4.7-35B-A3B","zone":{"office":"办公区","workshop":"设备区","living":"起居区","bedroom":"卧室","kitchen":"厨房","bathroom":"卫浴","hall":"通道","other":"其他","unknown":"未定"},"surface":{"wall":"墙面","glass":"玻璃隔断","window":"窗","door":"门","rack":"货架","cabinet":"柜体","screen":"屏幕","desk":"桌面","other":"其他","unknown":"待定"},"role":{"passage":"通行口核验","boundary":"边界材质","missing":"缺口补扫","revisit":"复查采集时未拍全的边界"},"tasks":{"A01":{"wall":"W01","role":"revisit","idx":13.084151989,"cells":["0-0","0-0"],"shots":[["片段2",1629],["片段1",5791]],"reply":{"left":"window","right":"window","surface":"glass","zone":"workshop","risk":"clear","same":"yes","opening":"window","edges":[[350,480],[350,480]],"evidence":"两图黄圈均指向同一扇带绿色窗帘的窗户玻璃区域，可见窗框结构一致。","action":"当前视角已覆盖窗户主体，建议补扫窗户两侧墙体边界以完善量房数据。"},"edge":{"span":[11.48393117,14.690489015],"kind":"window","supports":28,"searched":32}},"A02":{"wall":"W01","role":"revisit","idx":4.571736377,"cells":["0-0","0-0"],"shots":[["片段2",981],["片段2",867]],"reply":null,"edge":null},"A03":{"wall":"W02","role":"boundary","idx":4.5,"cells":["0-1","0-0"],"shots":[["片段2",4296],["片段1",5728]],"reply":{"left":"rack","right":"rack","surface":"rack","zone":"workshop","risk":"blocked","same":"yes","opening":"none","edges":[[],[]],"evidence":"左图圈在货架旁挂衣区，右图圈在货架立柱旁，均为货架区域遮挡","action":"需补扫货架侧面及后方墙体连接处"},"edge":null},"A04":{"wall":"W02","role":"missing","idx":9.0,"cells":["0-1","0-1"],"shots":[["片段1",888],["片段2",4296]],"reply":{"left":"unknown","right":"unknown","surface":"glass","zone":"workshop","risk":"blocked","same":"yes","opening":"window","edges":[[450,520],[480,550]],"evidence":"左右圈均指向背景窗户区域，左侧被衣架遮挡，右侧被货架及人员遮挡，可见同一窗框结构","action":"需移动遮挡物或调整视角以补扫窗户完整边缘"},"edge":null},"A05":{"wall":"W03","role":"boundary","idx":11.083333333,"cells":["0-0","0-0"],"shots":[["片段2",3003],["片段2",2757]],"reply":{"left":"window","right":"window","surface":"glass","zone":"kitchen","risk":"clear","same":"yes","opening":"window","edges":[[350,420],[350,420]],"evidence":"左右圈均指向同一扇窗户的下框位置，可见窗框左右边缘","action":"无需补扫，视角已覆盖窗框边界"},"edge":null},"A06":{"wall":"W03","role":"missing","idx":3.166666667,"cells":["0-0","0-0"],"shots":[["片段1",4044],["片段2",2484]],"reply":{"left":"door","right":"wall","surface":"door","zone":"workshop","risk":"blocked","same":"no","opening":"door","edges":[[128,392],[]],"evidence":"左图圈标记木门右侧边缘，右图圈标记远处墙面红色装饰，非同一构件","action":"左图门洞已可见，右图墙面无需补扫，整体视角覆盖完整"},"edge":null},"A07":{"wall":"W04","role":"boundary","idx":15.0,"cells":["0-1","0-1"],"shots":[["片段1",3344],["片段1",2175]],"reply":{"left":"door","right":"door","surface":"door","zone":"office","risk":"clear","same":"yes","opening":"door","edges":[[123,368],[693,832]],"evidence":"左右圈均标记同一扇木质双开门的门板区域，可见门把手及锁具","action":"无需补扫，门体特征清晰可辨"},"edge":{"span":[12.38385278,17.658217316],"kind":"door","supports":7,"searched":14}},"A08":{"wall":"W04","role":"missing","idx":9.0,"cells":["0-1","0-1"],"shots":[["片段1",1796],["片段2",3969]],"reply":{"left":"screen","right":"screen","surface":"screen","zone":"office","risk":"clear","same":"yes","opening":"none","edges":[[],[]],"evidence":"左右圈均指向电视屏幕画面内人物，非实体遮挡物，无门框窗框边缘","action":"无需补扫，圈处为屏幕显示内容"},"edge":null},"A09":{"wall":"W05","role":"revisit","idx":22.288489545,"cells":["0-0","0-0"],"shots":[["片段2",2361],["片段1",6640]],"reply":{"left":"rack","right":"rack","surface":"rack","zone":"workshop","risk":"blocked","same":"yes","opening":"none","edges":[[],[]],"evidence":"左右圈均指向金属货架立柱，左图货架旁有3D打印机，右图为货架特写，货架遮挡后方墙体","action":"需补扫货架后方墙面及地面边界，确认墙体完整范围"},"edge":null},"A10":{"wall":"W05","role":"boundary","idx":7.75,"cells":["0-0","0-0"],"shots":[["片段2",2243],["片段1",4703]],"reply":{"left":"wall","right":"wall","surface":"wall","zone":"workshop","risk":"clear","same":"yes","opening":"none","edges":[[],[]],"evidence":"左右圈均指向白色墙面，无门框窗框结构，货架位于左侧前景","action":"无需补扫，墙面特征明确"},"edge":null},"A11":{"wall":"W05","role":"missing","idx":25.833333333,"cells":["0-0","0-0"],"shots":[["片段1",4176],["片段2",2361]],"reply":{"left":"rack","right":"rack","surface":"rack","zone":"workshop","risk":"blocked","same":"yes","opening":"none","edges":[[],[]],"evidence":"左右圈均指向货架上层黑色圆柱形物体，左图被无人机遮挡，右图可见但部分被遮挡","action":"需补扫货架上层区域以确认物体细节及货架完整结构"},"edge":null},"A12":{"wall":"W06","role":"passage","idx":28.017307211,"cells":["0-1","0-0"],"shots":[["片段1",1652],["片段2",3131]],"reply":{"left":"door","right":"door","surface":"glass","zone":"workshop","risk":"clear","same":"yes","opening":"door","edges":[[305,438],[576,715]],"evidence":"左右圈均指向同一玻璃门框上沿，可见门框左右边界","action":"无需补扫，门洞结构清晰可辨"},"edge":null},"A13":{"wall":"W06","role":"missing","idx":5.166666667,"cells":["0-0","0-0"],"shots":[["片段1",5716],["片段2",1979]],"reply":{"left":"rack","right":"glass","surface":"glass","zone":"workshop","risk":"blocked","same":"no","opening":"none","edges":[[],[]],"evidence":"左圈标记货架顶部横梁，右圈标记玻璃窗框边缘，非同一构件","action":"无需补扫，已区分货架与玻璃窗"},"edge":null},"A14":{"wall":"W07","role":"boundary","idx":23.25,"cells":["0-1","0-1"],"shots":[["片段1",336],["片段1",2847]],"reply":{"left":"wall","right":"wall","surface":"wall","zone":"office","risk":"clear","same":"yes","opening":"none","edges":[[],[]],"evidence":"左右圈均指向白色墙面，无门洞窗框结构，货架在左侧","action":"无需补扫，墙面特征明确"},"edge":null},"A15":{"wall":"W07","role":"missing","idx":10.333333333,"cells":["0-1","0-0"],"shots":[["片段1",620],["片段2",333]],"reply":{"left":"rack","right":"rack","surface":"rack","zone":"workshop","risk":"blocked","same":"yes","opening":"none","edges":[[],[]],"evidence":"左图圈出货架上层遮挡物，右图圈出同一货架中层结构，均为金属货架部件","action":"货架内部结构复杂，需补扫货架背面及层间细节以完善量房数据"},"edge":null}},"walls":{"W01":{"step_m":0.3,"cross":false,"bins":[[5,7,0],[5,10,0],[9,6,0],[6,0,0],[9,5,0],[5,0,0],[1,0,0],[4,33,0],[1,4,0],[1,34,0],[73,225,0],[45,270,0],[1,82,0],[18,14,0],[4,34,0],[5,30,0],[6,86,0],[15,138,0],[1,4,0]]},"W02":{"step_m":0.2972222222,"cross":false,"bins":[[4,1,0],[2,2,0],[1,2,0],[2,3,0],[11,4,0],[24,10,0],[0,3,0],[0,1,0],[0,1,0],[0,1,0],[0,5,0],[9,1,0],[16,9,0],[8,6,0],[11,12,0],[22,23,0],[13,30,0],[12,24,0]]},"W03":{"step_m":0.3,"cross":false,"bins":[[0,0,0],[4,10,0],[1,65,0],[1,18,0],[0,29,0],[4,22,0],[0,2,0],[0,13,0],[24,66,0],[29,129,0],[18,72,0],[62,99,0],[15,180,0],[19,306,0],[22,259,0],[10,188,0],[13,113,0],[21,143,0],[0,3,0]]},"W04":{"step_m":0.2972222222,"cross":false,"bins":[[2,14,0],[4,11,0],[16,49,0],[17,151,0],[16,69,0],[1,117,0],[5,144,0],[4,85,0],[3,115,0],[5,160,0],[9,183,0],[3,242,0],[2,129,0],[7,5,0],[50,8,0],[8,9,0],[16,5,0],[29,23,0]]},"W05":{"step_m":0.295483871,"cross":false,"bins":[[0,0,0],[11,30,0],[8,18,0],[11,11,0],[13,3,0],[8,9,0],[21,3,0],[19,68,0],[13,111,0],[7,164,0],[6,171,0],[9,253,0],[3,143,0],[4,117,0],[0,55,0],[1,3,0],[12,6,0],[7,16,0],[0,2,0],[0,2,0],[8,2,0],[4,1,0],[1,19,0],[13,11,0],[1,10,0],[6,12,0],[4,10,0],[0,2,0],[0,0,0],[0,0,0],[0,0,0]]},"W06":{"step_m":0.295483871,"cross":true,"bins":[[1,0,0],[6,21,0],[2,6,0],[0,33,0],[1,9,0],[1,10,0],[2,8,0],[9,2,0],[20,11,0],[10,36,0],[7,7,0],[4,4,0],[7,1,0],[15,48,0],[13,46,0],[8,19,0],[10,12,0],[11,33,0],[21,16,0],[14,9,0],[3,9,0],[0,29,0],[0,51,0],[0,45,0],[7,52,0],[11,15,0],[8,53,0],[49,2,1],[1,0,1],[23,66,0],[4,23,0]]},"W07":{"step_m":0.295483871,"cross":false,"bins":[[0,17,0],[0,4,0],[0,4,0],[0,6,0],[4,9,0],[2,6,0],[0,2,0],[0,21,0],[6,36,0],[1,28,0],[1,40,0],[2,40,0],[7,79,0],[6,52,0],[11,23,0],[13,27,0],[2,40,0],[12,97,0],[2,117,0],[0,116,0],[19,111,0],[89,84,0],[54,12,0],[55,31,0],[77,44,0],[4,14,0],[1,11,0],[19,10,0],[5,66,0],[30,106,0],[20,49,0]]}}}
+const tasks=source.tasks
+const ok=Object.keys(tasks).filter(k=>tasks[k].reply)
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
+const semantic=v=>['door','window'].includes(v.opening)&&v.left===v.opening&&v.right===v.opening&&v.same==='yes'&&[v.opening,'glass'].includes(v.surface)&&v.risk==='clear'?v.opening:null
+function run(ids){
+ const active=new Set(ids), labels={}, alerts=[], tags=[], risks={}, edges=[], marked=new Set(), byWall={}, verdict={}
+ for(const [w,wall] of Object.entries(source.walls)){
+  const slots=[],near=[],parts=[]
+  const cand=Object.entries(tasks).filter(([k,t])=>t.wall===w)
+  for(const [k,t] of cand){
+   if(!active.has(k)||!t.reply)continue
+   const v=t.reply,kind=semantic(v),same=!!kind||v.same==='yes'&&v.surface!=='unknown'&&[v.left,v.right].includes(v.surface)
+   const risk=v.risk!=='clear'||['glass','screen','desk','rack','cabinet'].includes(v.surface)||!same
+   if(risk)near.push(t.idx)
+   const [c,d]=t.cells
+   if(c!==null&&c===d&&!['unknown','other'].includes(v.zone)){
+    if(!labels[c])labels[c]={}
+    labels[c][v.zone]=(labels[c][v.zone]||0)+1
+   }
+   let edge=kind?t.edge:null
+   if(kind&&!edge)alerts.push([w,k,'疑似'+source.surface[kind]+'，边线未通过多视角校验。请横移补拍完整外框。'])
+   if(edge&&slots.some(p=>Math.max(edge.span[0],p[0])<Math.min(edge.span[1],p[1])))edge=null
+   if(edge){slots.push([...edge.span,kind]);edges.push(k)
+    if(kind==='window')alerts.push([w,k,'当前只能确认窗格线，补拍窗框最外两端、上沿和窗台。'])}
+   if(risk&&!edge&&!kind)alerts.push([w,k,same?'换角度拍清后方边界，避免将前景当墙。':'两个视角无法确认相同构件，请从正面和侧面各拍一次。'])
+   const notes=[]
+   if(risk)notes.push('标记局部风险')
+   if(same)notes.push('保留材质候选')
+   if(edge)notes.push(edge.supports+' 个本地视角支持框线候选')
+   else if(['door','window'].includes(v.opening))notes.push('门窗边缘待核')
+   verdict[k]=notes.join('、')||'仅记录'
+  }
+  wall.bins.forEach(([l,v,p],i)=>{
+   let s=l>=3&&v>=4?'joint':l>=3||v>=9?'single':'gap'
+   if(s!=='gap'&&near.some(u=>Math.abs(u-i-.5)*wall.step_m<.55))s='review'
+   if(p)s='passage'
+   const ls=[...new Set([i,i+1,...slots.flatMap(z=>z.slice(0,2)).filter(n=>n>i&&n<i+1)])].sort((a,b)=>a-b)
+   for(let j=1;j<ls.length;j++){
+    const mid=(ls[j-1]+ls[j])/2,hit=slots.find(([l,r])=>l<=mid&&r>=mid),a=hit?hit[2]:s
+    parts.push([a,ls[j]-ls[j-1],i+1,l,v]);tags.push(a)
+    if(a==='review')marked.add(w+'-'+i)
+   }
+  })
+  if(parts.some(r=>r[0]==='gap'))alerts.push([w,'','沿墙横移补扫虚线处，保留两侧转角和墙顶交线。'])
+  if(!cand.length)alerts.push([w,'','缺少能共同观察该边界的视角。'])
+  if(wall.cross&&!slots.some(s=>s[2]==='door'))alerts.push([w,'','轨迹穿过候选分界，门宽未核定。请从两侧拍全框。'])
+  byWall[w]=parts
+ }
+ const names={}
+ for(const [cell,r] of Object.entries(labels)){
+  const vs=Object.entries(r).sort((a,b)=>b[1]-a[1])
+  if(vs[0][1]>=2&&(vs.length===1||vs[0][1]>vs[1][1]))names[cell]=source.zone[vs[0][0]]
+ }
+ return {stats:[active.size,Object.keys(names).length,edges.length,marked.size,alerts.length,0],tags,byWall,names,edges,alerts,verdict}
+}
+const zero=run([]),active=new Set(['A03'])
+let k='A03'
+const cn={joint:'双源',single:'单源',review:'待核',gap:'缺口',passage:'通行候选',window:'窗格候选',door:'门框候选'}
+const countLabels=['采用回执','区域命名','框线候选','待核分段','提示条目','已核净宽']
+const dif=n=>n>0?'+'+n:String(n)
+const names={A01:'窗格',A03:'货架遮挡',A04:'窗前遮挡',A05:'另一处窗',A06:'门前遮挡',A07:'双开木门',A08:'屏幕',A09:'货架立柱',A10:'墙面',A11:'货架上方',A12:'玻璃门',A13:'物体不一',A14:'墙面',A15:'分层货架'}
+function render(){
+ const sel=[...active],state=run(sel),t=tasks[k],v=t.reply
+ const reduced=run(sel.filter(id=>id!==k)),added=run([...new Set(sel.concat([k]))].filter(s=>tasks[s].reply))
+ $('#stats').innerHTML=countLabels.map((s,i)=>'<div><i>'+zero.stats[i]+' → </i><strong>'+state.stats[i]+'</strong><label>'+s+'</label></div>').join('')
+ Object.entries(tasks).forEach(([id,r])=>{
+  const b=$('#'+id);b.setAttribute('aria-pressed',String(active.has(id)));b.setAttribute('aria-current',String(k===id))
+  b.querySelector('i').textContent=r.reply?(active.has(id)?'✓':'○'):'×'
+ })
+ $('#chosen').textContent=k+'　'+names[k]||k
+ if(!v)$('#chosen').textContent=k+'　格式异常'
+ $('#change').disabled=$('#only').disabled=!v
+ $('#change').textContent=active.has(k)?'移除这条':'加入这条'
+ $('#walls').innerHTML=Object.entries(state.byWall).map(([w,parts])=>'<div class="wall"><strong class="'+(w===t.wall?'selected':'')+'">'+w+'</strong><div class="strip">'+parts.map(([s,n,id,l,v])=>'<span class="'+s+'" title="'+w+' 第 '+id+' 段 · '+cn[s]+' · 激光 '+l+' / 视觉 '+v+'" style="flex:'+n+'"></span>').join('')+'</div></div>').join('')
+ $('#names').innerHTML='用途　<b>'+esc(Object.values(state.names).join('、')||'未命名')+'</b>　　框线　<b>'+(state.edges.join('、')||'无')+'</b>'
+ const hint=state.alerts.filter(a=>a[1]===k),rest=state.alerts.filter(a=>a[1]!==k)
+ const row=([w,id,s])=>'<div class="line '+(id===k?'here':'')+'"><b>'+w+(id?' / '+id:'')+'</b>'+esc(s)+'</div>'
+ $('#tasks').innerHTML=hint.map(row).join('')+'<div id="more">'+rest.map(row).join('')+'</div>'
+ let body='<p class="sub">'+t.wall+'　'+source.role[t.role]+'　/　'+t.shots.map(([s,f])=>s+' #'+f).join(' ＋ ')+'</p>'
+ if(v){
+  const edge=t.edge,check=semantic(v)?(edge?edge.searched+' 个视角中，'+edge.supports+' 个支持'+(edge.kind==='door'?'门框':'窗格')+'候选。净宽未核实。':'触发本地搜边，未找到通过校验的外框。'):'不触发门窗搜边。'
+  body+='<p><b>模型观察　</b>'+esc(v.evidence)+'</p><p><b>模型建议　</b>'+esc(v.action)+'</p><p><b>程序复查　</b>'+check+'</p>'
+  body+='<div class="hint"><b>其余选择保持不变，加入 '+k+' 的影响</b><br>'+[1,2,3,4].map(i=>countLabels[i]+' '+dif(added.stats[i]-reduced.stats[i])).join('　')+'</div><p class="sub">'+(active.has(k)?'当前已采用，'+esc(state.verdict[k]):'本条暂未采用。上方显示加入后的增量。')+'</p><details><summary>看这条回执的内容</summary><pre>'+esc(JSON.stringify(v,null,2))+'</pre></details>'
+ }else body+='<div class="hint"><b>未采用</b><br>接口回执未通过格式检查。不能把空结果算作“画面合格”。</div><p>本地几何继续处理。请选择其他任务查看模型与复查结果。</p>'
+ $('#detail').innerHTML=body
+}
+$('#list').innerHTML=Object.entries(tasks).map(([id,t])=>'<button type="button" id="'+id+'" class="'+(t.reply?'':'bad')+'"><span>'+id+'<i></i></span>'+(names[id]||'格式异常')+'<small>'+t.wall+'</small></button>').join('')
+$('#list').onclick=e=>{const b=e.target.closest('button');if(b){k=b.id;render()}}
+$('#none').onclick=()=>{active.clear();render()}
+$('#all').onclick=()=>{ok.forEach(i=>active.add(i));render()}
+$('#change').onclick=()=>{if(tasks[k].reply){if(active.has(k))active.delete(k);else active.add(k);render()}}
+$('#only').onclick=()=>{if(tasks[k].reply){active.clear();active.add(k);render()}}
+render()
+</script></body></html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>现场提示回放 · 松果智能量房仪</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f1;color:#112e36;font:14px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1210px,94%);margin:0 auto 25px}header,.row,.tag,.ctl,nav,footer,.pair,.scale,.controls,.intro{display:flex;align-items:center;gap:10px}header,footer,.intro,.row,.scale{justify-content:space-between}
+header{height:65px;border-bottom:1px solid #cbd7d6}.tag{font-weight:600}.tag i{display:block;width:27px;height:27px;border:3px solid #067468;border-radius:9px;transform:rotate(45deg);box-shadow:inset 0 0 0 4px #f1f4f1;background:#0c736d}
+small,footer,.sub,.scale{font-size:12px;color:#52696a}.en{letter-spacing:.17em;text-transform:uppercase;font:600 11px/1.5 Arial;color:#0c7768}.intro{margin:18px 0}.intro p{margin:3px 0 0;font-size:13px;color:#415d5f}
+h1{margin:0;font-size:27px;letter-spacing:.02em}button,select{appearance:none;border:none;background:#e4ece9;color:#163b40;border-radius:7px;padding:9px 14px;font:inherit;cursor:pointer}select{max-width:100%;padding-right:10px}button:hover{background:#d0e7e1}button:focus-visible,select:focus-visible{outline:3px solid #ff9950;outline-offset:2px}button:disabled{cursor:default;opacity:.52}
+nav{gap:6px;flex-wrap:wrap;margin:10px 0 14px}nav button{font-weight:500;border-radius:9px}nav b{margin-left:7px;font-family:Consolas;font-size:16px}button.active,.active:hover{background:#10383c;color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);gap:16px;align-items:stretch}
+.card{border:1px solid #d5dfda;background:#fff;border-radius:15px;overflow:hidden;min-width:0}
+.stage{background:#0b2329;padding:14px;color:white}.display{height:clamp(260px,45vh,462px);display:grid;place-items:center;background:#0a1e22;position:relative;border-radius:8px;overflow:hidden}.display img{display:block;object-fit:contain;max-width:100%;position:absolute;width:100%;height:100%}.display svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.display .t{position:absolute;bottom:10px;left:10px;background:#0a1c21df;padding:4px 10px;color:#e8f3f2;border-radius:5px;font-size:12px}.stage .row{margin:0 0 11px;flex-wrap:wrap}.stage button{font-size:12px;color:#c0d7d5;background:#1b3a42;padding:6px 10px}.stage button.active{color:#083832;background:#73e2c5}.stage small,.stage .sub{color:#b4ccca}.ctl{flex-wrap:wrap;gap:6px}.pair{flex-wrap:wrap;gap:6px}
+.body{padding:17px 21px}h2{font-size:21px;margin:5px 0 8px;line-height:1.5}p{margin:5px 0}.body .row{flex-wrap:wrap}.chip{display:inline-block;padding:4px 9px;background:#dcf4ed;color:#026a5a;font-size:12px;font-weight:600;border-radius:6px}.chip.local{color:#3e5e75;background:#e8f0f7}.chip.error{color:#9d4815;background:#fff0dd}
+.notes{background:#f2f6f4;border-radius:8px;padding:10px 13px;margin-top:12px}.notes p{margin:0 0 4px}.body audio{display:block;height:36px;margin:9px 0 4px;width:min(100%,445px)}
+.right{display:flex;flex-direction:column;padding:16px 8px 8px}.right>.row{padding:0 11px 12px;border-bottom:1px solid #d9e3df}.right .ctl button{padding:6px 12px}#list{overflow-y:auto;min-height:340px;height:0;flex:1;scrollbar-width:thin;scrollbar-color:#afc4bf transparent}
+.entry{background:white;border-radius:9px;display:grid;width:100%;grid-template-columns:50px minmax(0,1fr);padding:11px;gap:10px;align-items:center;text-align:left;line-height:1.55;margin-top:3px;position:relative}
+.entry img{width:50px;height:40px;border-radius:5px;object-fit:cover}.entry b{font-weight:600;font-size:13px;display:block}.entry small{display:block;margin-bottom:2px}.entry em{font-style:normal;color:#087566;margin-left:12px}.entry.local em{color:#446681}.entry.error em{color:#ae551b}.entry.sel{background:#e4f5ee;box-shadow:inset 3px 0 0 #148675}
+.track{position:relative;height:32px;margin:13px 7px 0;background:linear-gradient(transparent 15px,#c3d4d0 15px 17px,transparent 17px)}.track button{position:absolute;top:7px;width:5px;height:18px;border-radius:5px;background:#0c8b75;padding:0;transform:translateX(-50%)}.track .local{background:#7397ad}.track .error{background:#c66d31}.track .sel{height:28px;top:2px;width:8px;outline:2px solid #13363a;outline-offset:2px}
+footer{align-items:flex-start;flex-wrap:wrap;margin-top:14px;border-top:1px solid #cbd7d6;padding-top:13px}footer span{max-width:790px}.hide{display:none!important}.empty{padding:50px 15px;text-align:center}
+@media(max-width:820px){main{width:94%}header{height:54px}header .en{display:none}.intro{align-items:flex-start;flex-direction:column;gap:5px;margin:12px 0}.intro p{font-size:12px}h1{font-size:23px}.grid{grid-template-columns:minmax(0,1fr);gap:10px}#list{height:350px;min-height:240px;flex:auto}.display{height:auto;aspect-ratio:4/3}.body{padding:13px}.stage{padding:10px}.stage .row{gap:5px;margin-bottom:8px}.stage .row small{font-size:11px}nav{gap:4px}nav button{padding:6px 9px;font-size:12px}nav b{font-size:13px;margin-left:3px}.scale{font-size:11px}.tag{font-size:13px}.tag i{width:21px;height:21px}.body h2{font-size:18px}.controls{gap:2px}.controls select{font-size:12px;padding:6px 4px;max-width:170px}}
+</style>
+<main>
+<header><div class="tag"><i></i>松果智能量房仪 <span class="en">Pinea Survey</span></div><div class="controls"><select aria-label="选择录像" id="takes"></select></div></header>
+<div class="intro"><div><h1>现场提示回放</h1><p id="desc"></p></div><div id="counts" class="sub"></div></div>
+<nav id="filters" aria-label="筛选回放"></nav>
+<div class="grid">
+<article id="focus" class="card"></article>
+<aside class="card right"><div class="row"><b id="pos"></b><div class="ctl"><button id="prev" aria-label="上一条">上一条</button><button id="next" aria-label="下一条">下一条</button></div></div><div id="list"></div></aside>
+</div>
+<div class="track" id="track"></div>
+<div class="scale"><span>00:00</span><span id="scalehint"></span><span id="end"></span></div>
+<footer><span>提示音来自同版语音库，现场没有录音回放。时间从每段第一帧起算，播报时画面取最近帧。绿色框是模型给出的可见范围，需人工核对。巡检返回数不代表判断正确数。</span><b>本机记录　·　含现场原图，请勿直接公开</b></footer>
+</main>
+<script>
+const db=/*TRACE*/null;
+const el=k=>document.getElementById(k),fmt=(t,d=0)=>{let a=Math.round(t*10**d);return String(Math.floor(a/(60*10**d))).padStart(2,'0')+':'+(a/10**d%60).toFixed(d).padStart(d?d+3:2,'0')};
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+let take,arr,filter,cur=0,now=false,box=true;
+const style=r=>r.group==='local'?'local':r.state&&r.state!=='ok'?'error':'map';
+const origin=r=>r.group==='map'?'面壁直接':r.group==='local'?(r.origin==='本地'?'本地提示':'本地'+r.origin):r.group==='unknown'?'来源未记':r.why?'问面壁':r.state==='ok'?(r.said!=null?'已触发播报':r.fresh?'巡检返回':'回看原图'):'巡检未完成';
+function activate(i){
+ take=db.takes[i];el('takes').value=i;
+ const a=take.hints,rv=take.reviews,q=take.questions,map=a.filter(r=>r.group==='map'),loc=a.filter(r=>r.group==='local'),ok=rv.filter(r=>r.state==='ok').length;
+ el('desc').textContent=`共记录 ${a.length} 条提示，面壁直接触发 ${map.length} 条，本机触发 ${loc.length} 条。自动巡检返回 ${ok} / ${rv.length}，主动问答返回 ${q.filter(r=>r.state==='ok').length} / ${q.length}。`+(take.bad?'部分日志行损坏。':'');
+ el('counts').textContent=`${take.frames.toLocaleString()} 帧　/　${take.fps.toFixed(2)} fps`+(take.dropped!=null?'　/　写入丢帧 '+take.dropped:'');
+ el('end').textContent=fmt(take.duration);
+ const groups=[['全部提示',a],['面壁直接',map],['本地提示',loc],['自动巡检',rv],['问面壁',q]];
+ el('filters').innerHTML=groups.map(([n,l],i)=>`<button data-group="${i}" ${l.length?'':'disabled'}>${n}<b>${l.length}</b></button>`).join('');
+ window.group=(k,chosen=0)=>{
+  filter=k;arr=groups[k][1];if(!arr.length)return;
+  [...el('filters').children].forEach((b,i)=>{b.classList.toggle('active',i===k);b.setAttribute('aria-pressed',i===k)});
+  el('list').innerHTML=arr.map((r,j)=>`<button class="entry ${style(r)}" data-index="${j}">${db.pics[r.frame.key]?'<img alt="" src="'+db.pics[r.frame.key]+'">':'<span></span>'}<div><small>${fmt(r.t,1)} <em>${esc(origin(r))}</em></small><b>${esc(r.title)}</b></div></button>`).join('');
+  el('track').innerHTML=arr.map((r,j)=>`<button data-index="${j}" class="${style(r)}" style="left:${Math.min(100,100*r.t/Math.max(.001,take.duration))}%" title="${fmt(r.t,1)}　${esc(r.title)}" aria-label="跳到 ${fmt(r.t,1)}"></button>`).join('');
+  el('scalehint').textContent=['提示触发时间','面壁提示时间','本机提示时间','巡检请求时间','提问时间'][k]+'　·　可点按刻度';
+  pick(chosen);
+ };
+ group(a.length?0:rv.length?3:4,Math.max(0,a.indexOf(map[0])));
+}
+function pick(j){
+ cur=Math.min(Math.max(0,j),arr.length-1);now=false;box=true;
+ el('pos').textContent=`第 ${cur+1} 条　/　${arr.length}`;
+ for(const k of ['list','track'])[...el(k).children].forEach((b,i)=>{b.classList.toggle('sel',i===cur);b.setAttribute('aria-current',i===cur?'true':'false')});
+ let list=el('list'),b=list.children[cur],y=b.getBoundingClientRect().top-list.getBoundingClientRect().top;
+ if(y<0||y+b.offsetHeight>list.clientHeight)list.scrollTop+=y-list.clientHeight/2+b.offsetHeight/2;
+ el('prev').disabled=cur===0;el('next').disabled=cur===arr.length-1;
+ draw()
+}
+function draw(){
+ const r=arr[cur],v=r.review!=null?take.reviews[r.review]:filter===3?r:null,a=now?r.now:r.frame,b=v?.box;
+ let name=filter===4?'提问原帧':v&&!now?'面壁查看的原帧':r.group?'播报时画面':'取景原帧';
+ let why=r.why||(r.state!=='ok'?'本轮没有可展示的巡检判断。':r.said!=null?'这次判断触发了语音提示。':r.fresh?'此轮有结果，未直接触发播报。':'返回时原视角已变化或不再满足实时提示条件，回到原帧复核。');
+ let detail=v?(v.state==='ok'?`${esc(v.title)}　·　巡检用时 ${v.elapsed.toFixed(2)} 秒`:esc(v.reason)):filter===4?esc(r.text||r.reason):'';
+ let played=r.group?esc(r.status)+(r.end!=null?'　回执 '+fmt(r.end,1):''):(r.at!=null?'返回记录 '+fmt(r.at,1):'未见结果时间');
+ let model=esc(v?.model||r.model||'');
+ let swap=r.review!=null?`<button id="swap">${now?'看送审原图':'对照播报时画面'}</button>`:'';
+ let drawbox=b&&!now&&box?`<svg viewBox="0 0 640 480" aria-label="模型给出的范围"><rect x="${b[0]*.64}" y="${b[1]*.48}" width="${(b[2]-b[0])*.64}" height="${(b[3]-b[1])*.48}" fill="#27ffd409" stroke="#33ffcc" stroke-width="2.8" vector-effect="non-scaling-stroke"/></svg>`:'';
+ const photo=db.pics[a.key],sample=db.clips[r.sample];
+ el('focus').innerHTML=`<div class="stage"><div class="row"><small>${name}　·　${fmt(a.t,2)}</small><div class="ctl">${swap}${b&&!now?'<button id="annotate" class="'+(box?'active':'')+'">'+(box?'隐藏识别框':'显示识别框')+'</button>':''}</div></div>
+ <div class="display">${photo?'<img alt="对应相机画面" src="'+photo+'">'+drawbox:'未找到对应图像'}<div class="t">原片 #${a.f}　·　设备帧 ${a.seq}</div></div></div>
+ <div class="body"><div class="row"><span class="chip ${style(r)}">${fmt(r.t,1)}　${esc(origin(r))} ${esc(r.control)}</span><small>${played}</small></div>
+ <h2>${esc(r.title)}</h2><p>${esc(why)}</p>
+ ${detail||model?'<div class="notes">'+(detail?'<p>'+detail+'</p>':'')+'<small>'+model+'</small></div>':''}
+ ${sample?'<audio controls preload="metadata" aria-label="回听同版提示音" src="'+sample+'"></audio><small>回听同版提示音　·　标题取自屏幕提示，措辞与语音可有差异。</small>':''}
+ ${r.said!=null?'<p><button id="tocue">查看对应播报</button></p>':''}
+ </div>`;
+ if(el('swap'))el('swap').onclick=()=>{now=!now;draw()};
+ if(el('annotate'))el('annotate').onclick=()=>{box=!box;draw()};
+ if(el('tocue'))el('tocue').onclick=()=>group(0,r.said)
+}
+el('takes').innerHTML=db.takes.map((t,i)=>`<option value="${i}">${esc(t.name.replace(/^rec_/,''))}${db.takes.length>1?' ▾':''}</option>`).join('');
+el('takes').onchange=e=>activate(+e.target.value);
+el('filters').onclick=e=>{let b=e.target.closest('[data-group]');if(b)group(+b.dataset.group)};
+for(let k of ['list','track'])el(k).onclick=e=>{let b=e.target.closest('[data-index]');if(b)pick(+b.dataset.index)};
+el('prev').onclick=()=>pick(cur-1);el('next').onclick=()=>pick(cur+1);
+window.addEventListener('keydown',e=>{if(/SELECT|AUDIO|INPUT/.test(e.target.tagName)||e.altKey||e.ctrlKey)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();pick(cur+(e.key==='ArrowRight'?1:-1))}});
+activate(0)
+</script></html>
