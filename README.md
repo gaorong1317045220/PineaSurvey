@@ -4,7 +4,7 @@
 
 [![松果智能量房仪演示片封面。点这里打开影片和硬件下载页](docs/cover.png)](https://github.com/gaorong1317045220/PineaSurvey/releases/tag/showcase-20261230)
 
-[下载完整演示 · 1080p，3 分 45 秒](https://github.com/gaorong1317045220/PineaSurvey/releases/download/showcase-20261230/PineaSurvey.mp4)　/　[手机小文件 · 720p](https://github.com/gaorong1317045220/PineaSurvey/releases/download/showcase-20261230/PineaSurvey-720p.mp4)　/　[作品介绍与实测](docs/project.pdf)　/　[安装与构建](docs/setup.md)
+[下载完整演示 · 720p，3 分 45 秒，45.8 MB](https://github.com/gaorong1317045220/PineaSurvey/releases/download/showcase-20261230/PineaSurvey-720p.mp4)　/　[作品介绍与实测](docs/project.pdf)　/　[安装与构建](docs/setup.md)
 
 回到电脑前画图，才发现门框的上沿没有拍进去。这时再好的图纸软件，也省不下重跑现场的时间。
 
